@@ -1,0 +1,19 @@
+package com.k4.codigoClase.repository;
+
+import com.k4.codigoClase.model.Producto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+//                                  Entidad a consultar, Tipo de dato de la llave primaria.
+@Repository
+public interface ProductoRepository extends JpaRepository<Producto, Long> {
+    List<Producto> findByPrecioCompraGreaterThan(BigDecimal valor);
+    List<Producto> findByNombreAndPrecioVentaGreaterThanAndMarcaIgnoreCase(String nombre, BigDecimal precio, String marca);
+    @Query("SELECT p FROM Producto p where p.precioVenta= :precio")
+     List<Producto> buscarPrecioVenta(@Param("precio") BigDecimal precio);
+}

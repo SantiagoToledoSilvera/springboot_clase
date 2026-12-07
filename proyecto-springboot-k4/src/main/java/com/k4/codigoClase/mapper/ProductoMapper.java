@@ -1,0 +1,49 @@
+package com.k4.codigoClase.mapper;
+
+import com.k4.codigoClase.dto.request.ProductoRequestDto;
+import com.k4.codigoClase.dto.response.ProductoDetalleResponseDto;
+import com.k4.codigoClase.dto.response.ProductoResponseDto;
+import com.k4.codigoClase.model.Producto;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ProductoMapper {
+
+    // DTO A ENTIDAD
+    public Producto dtoToEntity(ProductoRequestDto dto) {
+        if (dto == null) return null;
+        Producto p = new Producto();
+        p.setNombre(dto.nombre());
+        p.setMarca(dto.marca());
+        p.setPrecioCompra(dto.precioCompra());
+        p.setPrecioVenta(dto.precioVenta());
+        p.setStock(dto.stock());
+        return p;
+    }
+
+    // ENTIDAD A DTO
+    public  ProductoResponseDto entityToDto(Producto producto) {
+        if(producto==null) return null;
+        return new ProductoResponseDto(producto.getId(),
+        producto.getNombre(), producto.getMarca(), producto.getPrecioCompra(),
+        producto.getPrecioVenta(), producto.getStock());
+    }
+
+    public ProductoDetalleResponseDto entityToDtoDetalle(Producto producto) {
+        if (producto==null) return null;
+        return new ProductoDetalleResponseDto(
+                producto.getId(), producto.getNombre(), producto.getMarca(), producto.getPrecioVenta()
+        );
+    }
+
+
+    public void updateEntityFromDto(ProductoRequestDto dto, Producto p) {
+        if (dto == null || p == null) return;
+        p.setNombre(dto.nombre());
+        p.setMarca(dto.marca());
+        p.setPrecioCompra(dto.precioCompra());
+        p.setPrecioVenta(dto.precioVenta());
+        p.setStock(dto.stock());
+    }
+
+}
